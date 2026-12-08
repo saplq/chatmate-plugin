@@ -24,6 +24,10 @@ The package holds two skills: `chatmate` for everyday work with your chats, and 
 
 History starts when each chat is connected: earlier messages, secret chats and channels never arrive. ChatMate keeps new messages from connected chats, with their transcripts and file copies, for 30 days. Beyond that, each chat that stays connected keeps its latest 100 messages for up to 12 months. A turned-off chat keeps only 30 days.
 
+## People in your chats
+
+ChatMate keeps what other people write in the chats you connect, with their files, reactions and names, under the same rules as your own messages. In groups it works through your bot, which you add to the group as a member. Where the law requires it, you are responsible for telling the people in your connected chats or getting their consent, as the [terms](https://www.getchatmate.com/en/terms) say. Anyone can write to privacy@getchatmate.com to ask what ChatMate keeps about them or to have it deleted.
+
 ## Controls and help
 
 Turn off a chat, disconnect an AI app, or download or delete your data in your [ChatMate profile](https://www.getchatmate.com/data-controls?view=privacy). Read the [privacy policy](https://www.getchatmate.com/en/privacy-policy) and [terms](https://www.getchatmate.com/en/terms), or contact [support](https://www.getchatmate.com/en/support).

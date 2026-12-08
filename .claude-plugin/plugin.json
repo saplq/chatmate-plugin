@@ -1,7 +1,7 @@
 {
   "name": "chatmate",
   "displayName": "ChatMate — Telegram Connector & Agent",
-  "version": "0.26.17",
+  "version": "0.26.18",
   "description": "Read, search and answer the Telegram chats you connect, through your own ChatMate bot: catch up, find agreements and files, and draft replies in your style.",
   "author": {
     "name": "ChatMate",
