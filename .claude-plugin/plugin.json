@@ -1,17 +1,17 @@
 {
   "name": "chatmate",
-  "displayName": "ChatMate",
-  "version": "0.26.12",
-  "description": "Connects your AI to your Telegram through your personal ChatMate bot: read the chats you connected, give tasks in the bot, and get answers, drafts and results back in Telegram.",
+  "displayName": "ChatMate — Telegram Connector & Agent",
+  "version": "0.26.16",
+  "description": "Read, search and answer the Telegram chats you connect, through your own ChatMate bot: catch up, find agreements and files, and draft replies in your style.",
   "author": {
     "name": "ChatMate",
     "url": "https://www.getchatmate.com"
   },
   "homepage": "https://www.getchatmate.com/connect",
   "icon": "./assets/icon.png",
-  "documentationUrl": "https://www.getchatmate.com/en/ai",
+  "documentationUrl": "https://www.getchatmate.com/en/ai/claude",
   "supportUrl": "https://www.getchatmate.com/en/support",
-  "privacyPolicyUrl": "https://www.getchatmate.com/en/privacy",
+  "privacyPolicyUrl": "https://www.getchatmate.com/en/privacy-policy",
   "termsOfServiceUrl": "https://www.getchatmate.com/en/terms",
   "keywords": [
     "telegram",

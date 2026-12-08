@@ -5,13 +5,13 @@
     "url": "https://www.getchatmate.com"
   },
   "metadata": {
-    "description": "ChatMate plugin for Claude Code: the ChatMate connector and the chatmate skill."
+    "description": "ChatMate plugin for Claude Code: the ChatMate connector with the chatmate and chatmate-setup skills."
   },
   "plugins": [
     {
       "name": "chatmate",
       "source": "./",
-      "description": "Read connected Telegram chats and files, receive bot answers and perform the Telegram actions you request.",
+      "description": "Read, search and answer the Telegram chats you connect, through your own ChatMate bot: catch up, find agreements and files, and draft replies in your style.",
       "category": "productivity",
       "homepage": "https://www.getchatmate.com/connect"
     }

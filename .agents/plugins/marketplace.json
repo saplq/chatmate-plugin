@@ -4,7 +4,7 @@
     "name": "ChatMate",
     "url": "https://www.getchatmate.com"
   },
-  "description": "ChatMate plugin for Codex: the ChatMate connector and the chatmate skill.",
+  "description": "ChatMate plugin for Codex: the ChatMate connector with the chatmate and chatmate-setup skills.",
   "plugins": [
     {
       "name": "chatmate",

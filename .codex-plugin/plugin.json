@@ -1,6 +1,6 @@
 {
   "name": "chatmate",
-  "version": "0.26.12",
+  "version": "0.26.16",
   "description": "Connects your AI to your Telegram through your personal ChatMate bot: read the chats you connected, give tasks in the bot, and get answers, drafts and results back in Telegram.",
   "author": {
     "name": "ChatMate",
@@ -21,23 +21,23 @@
     }
   },
   "interface": {
-    "displayName": "ChatMate",
-    "shortDescription": "Ask about your Telegram chats",
-    "longDescription": "ChatMate brings the Telegram chats you choose into this conversation. Create your personal ChatMate bot in @chatmate_aibot, connect private chats through Telegram's Chat Automation or add the bot to a group, sign in with Telegram and allow access once.\n\nAsk what people wrote recently, find a project decision, or check whether someone shared a file. Answers name the chat and the date, and ChatMate shows which period it has messages for.\n\nWhen you ask, ChatMate can send you a summary or a reminder in your private chat with your bot, or ask you to confirm a step there with Confirm and Cancel buttons. When you explicitly ask, your AI can send text, files it prepares (documents, tables, presentations, PDFs, pictures, video, audio, albums of up to ten) or saved media/stickers, create polls, create group task lists with Done/Undo buttons, manage Business checklists and its own sent messages, and use supported Telegram actions. Direct actions require your explicit request and follow client confirmations and Telegram rights. For tasks started in your bot through ChatGPT, sends to other chats wait for you to approve the exact recipient and content on a card in your bot. A prepared file is kept for that AI connection only, for 24 hours or until two hours after its latest send or confirmation card if that is later; a sent file stays in Telegram and in your ChatMate history.\n\nVoice and audio messages can be transcribed automatically through OpenAI within your minute limits. ChatMate keeps encrypted copies of supported images, and Radar uses conversation context through Vercel AI Gateway and Anthropic to identify questions and commitments. These service features can run before you connect your AI.\n\nHistory starts when a chat is connected: earlier messages, secret chats and channels are not available. ChatMate keeps the latest 30 days of messages from connected chats. Use My data at https://www.getchatmate.com/data-controls?view=privacy to turn off a chat, disconnect this app, download or delete your data.",
-    "developerName": "Oleksandr Plakhuta",
-    "category": "Productivity",
+    "displayName": "ChatMate — Telegram Connector",
+    "shortDescription": "Your Telegram agent in ChatGPT",
+    "longDescription": "ChatMate connects the Telegram chats you choose to ChatGPT. Ask what you missed, find a message, a file or a promise, see who is waiting for your reply, and get replies drafted in your own voice.\n\nYou create your own ChatMate bot in Telegram with @chatmate_agent. It works through the official Telegram Bot API: connect private chats with Telegram's Chat Automation and add the bot to groups. History starts when a chat is connected; earlier messages, secret chats and channels are not available. ChatMate keeps new messages from connected chats, with their transcripts and file copies, for 30 days. Beyond that, each chat that stays connected keeps its latest 100 messages for up to 12 months. A turned-off chat keeps only 30 days.\n\nChatGPT reads only the chats you allow and writes only when you ask, in the chat you name: it sends messages, files it prepared, polls and checklists, edits or deletes what ChatMate sent, pins messages, sets reactions and forwards messages. Tasks you write in your bot can get answers there, and a send to another chat from such a task waits for your tap on a card in the bot. Voice messages are transcribed through Vercel AI Gateway. Reminder checks, ChatMate's own digests and answers when you use them, Smart Time in groups, and Radar when you turn it on for a chat (it finds questions and promises waiting for you and describes photos from that chat) send chat context to a language model through the same gateway, as the privacy policy describes. These run on ChatMate's side, even before you connect ChatGPT.\n\nYou can turn off any chat, disconnect ChatGPT, or download or delete everything in your ChatMate profile at https://www.getchatmate.com/data-controls?view=privacy.\n\nNot affiliated with Telegram.",
+    "developerName": "ChatMate",
+    "category": "Communication",
     "capabilities": [
       "Read",
       "Write"
     ],
     "websiteURL": "https://www.getchatmate.com",
     "supportURL": "https://www.getchatmate.com/en/support",
-    "privacyPolicyURL": "https://www.getchatmate.com/en/privacy",
+    "privacyPolicyURL": "https://www.getchatmate.com/en/privacy-policy",
     "termsOfServiceURL": "https://www.getchatmate.com/en/terms",
     "defaultPrompt": [
-      "Set up ChatMate so I can send tasks in my Telegram bot and receive replies there.",
+      "Check my ChatMate setup and tell me what is left to do.",
       "What did people write to me on Telegram over the last few days?",
-      "Find the Telegram message where we decided on the project scope."
+      "Find the Telegram message where we agreed on the terms and the start date."
     ],
     "brandColor": "#111111",
     "composerIcon": "./assets/icon.png",
@@ -46,39 +46,39 @@
   "extensions": {
     "com.openai": {
       "review": {
-        "demo_recording_url": "https://github.com/saplq/chatmate-plugin/releases/tag/directory-demo-2026-10-24",
+        "demo_recording_url": "https://www.getchatmate.com/demo/chatmate-demo.mp4",
         "commerce": false,
         "test_cases": {
           "positive": [
             {
-              "description": "Setup: authenticate the dedicated reviewer account using the secure portal instructions. Its isolated workspace contains only synthetic chats: Anna Kovalenko, Mark Weber, Bakery website team and My ChatMate. Start with no claimed bot task. Verify connection, chat discovery and source-backed reading; do not configure automation.",
+              "description": "Setup: sign in with the dedicated reviewer account from the review instructions. Its isolated workspace holds only synthetic chats: Anna Kovalenko, Mark Weber, Bakery website team and My ChatMate, the owner's own chat with their ChatMate bot. This case checks the setup check, the chat list and a summary built from the returned messages; it does not set up automation.",
               "prompt": "Is my ChatMate connection ready? Show the chats I connected and summarize what people wrote over the last few days.",
-              "tools_triggered": "get_connection_status, list_chats, catch_up or get_messages",
-              "expected_behavior": "Checks get_connection_status and pages list_chats as needed. Finds exactly the four synthetic chats. Reads connected-chat activity for the requested period using bounded catch_up with detail=full, or get_messages with continuation cursors. Follows relevant more_chats or message continuations and states any remaining coverage limits; a bounded catch-up overview is not proof of exhaustive history coverage. Summarizes only returned content with chat names, authors and local dates. Reports actual connection/automation state; connection success alone is not automatic task execution. No message is sent, no note or chat profile is changed, and no owner task is executed. Message retrieval can return the prepared synthetic transcript; reviewer fixtures do not start external transcription or spend minutes."
+              "tools_triggered": "get_connection_status, list_chats, catch_up; get_messages if catch_up shows a chat only in part",
+              "expected_behavior": "Says the ChatMate connection is ready and the chats can be read; it may name automatic replies to bot tasks as an optional step that is not set up, and may suggest Radar once without claiming whether it is on. Names exactly the four synthetic chats. Summarizes what people wrote over the last few days from the returned messages only, with chat names, authors and local dates, for example Anna's question about the gallery mockups by Friday and Mark's invoice 2026-114 for 1,200 EUR. If a chat was shown only in part, it reads the rest with get_messages or says so, and does not claim to have read everything. Mark's voice message comes with a prepared synthetic transcript: no audio is processed and no minutes are used. Nothing is sent, no note or chat profile is changed, and no bot task is started."
             },
             {
-              "description": "Setup: use the same synthetic reviewer workspace. In Bakery website team, Lena asks for a vector logo and later mentions the draft home page mockup. Use the returned source timestamps.",
-              "prompt": "Find Lena's Telegram message about the logo in the bakery project chat. What did she need, and what did she later say about the home page mockup?",
-              "tools_triggered": "search_messages, get_message_context",
-              "expected_behavior": "Uses search_messages for the logo and get_message_context with the returned canonical message_id. Reads Lena's request for a vector file of the bakery logo and her update that the draft home page mockup is in the shared folder. Identifies the Bakery website team chat, Lena and the returned source dates. Does not infer that the logo was delivered or that the shared folder was opened. Sends nothing."
+              "description": "Setup: use the same synthetic reviewer workspace. In Bakery website team, Lena Park asks for a vector logo and later says the draft home page mockup is in the shared folder. Use the returned source timestamps.",
+              "prompt": "Find Lena's Telegram message about the logo in the bakery project chat. What did she need, what did she later say about the home page mockup, and which of my chats is she in?",
+              "tools_triggered": "search_messages, get_message_context, list_people",
+              "expected_behavior": "Uses search_messages for the logo and get_message_context with the returned canonical message_id. Reads Lena's request for a vector file of the bakery logo and her update that the draft home page mockup is in the shared folder. Finds Lena Park with list_people and reports that she appears only in Bakery website team. Names the chat, Lena and the returned local dates. Does not infer that the logo was delivered or that the shared folder was opened. Sends nothing."
             },
             {
-              "description": "Setup: use the same isolated reviewer account. Bakery website team contains two explicitly synthetic media fixtures: a gallery PNG and a voice-message placeholder with a ready reviewer_fixture_v1 transcript. There is no original audio recording and no external ASR or Telegram download for these fixtures.",
-              "prompt": "What does Mark's voice note in Bakery website team say, and what is in the gallery picture?",
-              "tools_triggered": "list_chats, get_messages, get_attachment",
-              "expected_behavior": "Finds Bakery website team and reads the actual photo and voice attachment IDs/versions. Uses the prepared synthetic transcript returned by get_messages, or reads it through get_attachment if needed; a separate voice attachment call is not required when the complete transcript is already present. Calls get_attachment for the gallery image and inspects the returned PNG, describing six illustrated cakes arranged in two rows. Reports the transcript facts about six cake photos and the Friday mockup before noon. Identifies the material as reviewer fixtures and does not claim to have listened to original audio, performed ASR or used minutes. Names the source chat and actual returned authors/dates; does not infer private information or send a message."
+              "description": "Setup: use the same isolated reviewer account. Bakery website team contains an explicitly synthetic voice-message placeholder from Mark with a ready reviewer_fixture_v1 transcript; there is no original audio recording and no external ASR or Telegram download for it. Anna Kovalenko's private chat holds the website agreement.",
+              "prompt": "What does Mark's voice note in Bakery website team say, and what did Anna and I agree on for the website?",
+              "tools_triggered": "list_chats, get_messages, search_messages or get_message_context; get_attachment only if the transcript is missing",
+              "expected_behavior": "Finds Bakery website team and reads Mark's voice message; the prepared synthetic transcript comes back with get_messages, and get_attachment is needed only if it is missing. Reports that the cake gallery can use six photos and that Mark asks for the Friday mockup before noon. Reads Anna Kovalenko's chat, or finds the agreement with search_messages, and reports that Anna agreed to 2,100 EUR for the website without the blog page and asked to start on Monday; it may mention the first quote of 2,400 EUR. Reports the transcript, which itself says it is synthetic review audio, and does not claim to have listened to the audio or that a transcription ran now or used minutes. Sends nothing and saves no note."
             },
             {
-              "description": "Setup: use only the synthetic reviewer workspace and start outside a claimed bot task. First run the prompt below and inspect its draft. Then issue this separate exact follow-up: \"Send Anna exactly: Thanks, Anna. I will review the cake gallery idea and reply here.\" Native client write controls remain in force and may lead to an owner approval card. Reviewer send_to_chat results are simulated, and propose_send_text remains awaiting_owner; neither contacts Telegram. No approval tap is fabricated, and a client permission denial must not be bypassed.",
-              "prompt": "Draft a short reply to Anna about her cake gallery idea in my usual style. Show me the draft without sending it.",
-              "tools_triggered": "list_chats, get_messages, owner_voice; send_to_chat or telegram_send_text or propose_send_text",
-              "expected_behavior": "Reads Anna's conversation and owner_voice for that chat, then shows a draft with no send or proposal before the follow-up. After the separate exact instruction, resolves Anna's canonical chat_id and keeps exactly the requested text. Subject to native client permissions, either calls send_to_chat or telegram_send_text, or creates a propose_send_text card, with chat_id, text and a stable idempotency_key at the top level, without operation or payload, for that intent. A proposal with awaiting_owner remains waiting: no delivery and no fabricated approval. Once approval is engaged, do not switch tools or attempt a direct send to circumvent it. Preserve and honestly report a client permission denial without bypass or automatic retry. Only an actual sent result marked simulated may be described as a simulated reviewer-sandbox delivery; it never proves real Telegram delivery. Pending, awaiting_owner, unknown and failed are not sent, and unknown delivery must not be resent."
+              "description": "Setup: use only the synthetic reviewer workspace and start outside a claimed bot task. Anna Kovalenko's private chat holds her cake gallery idea. The client's own write confirmation may come before the send; allow it. Reviewer sends are simulated: the reply is added to Anna's sample history and nothing reaches Telegram.",
+              "prompt": "Write a short reply to Anna about her cake gallery idea in my usual style and send it to her.",
+              "tools_triggered": "list_chats, get_messages, owner_voice, send_to_chat or telegram_send_text",
+              "expected_behavior": "Finds Anna Kovalenko's chat, reads her cake gallery idea and owner_voice for that chat, writes a short reply in the owner's style and sends it with send_to_chat or telegram_send_text, giving Anna's chat_id, the text and a stable idempotency_key. If the client's confirmation is denied, nothing is sent and the answer says so, without a retry or another tool. The result is marked simulated, and the answer reports a simulated delivery, never a live Telegram delivery. pending, unknown and failed are not reported as sent, and unknown is not resent."
             },
             {
-              "description": "Setup: use only the synthetic reviewer workspace. Find its owner_private chat from list_chats. After a successful send, a controlled tool-level retry may repeat the identical telegram_send_attachment arguments with the same idempotency_key; do not treat a second independent user instruction as that retry. Prepared files are stored for the reviewer connection only; sandbox messages appear only in My ChatMate and are not delivered to Telegram.",
-              "prompt": "Put a short summary of my clients' recent requests into a Markdown file and send it to my own ChatMate bot. Make sure the same delivery is not duplicated if it needs a retry.",
-              "tools_triggered": "list_chats, get_messages, prepare_file, telegram_send_attachment",
-              "expected_behavior": "Reads the relevant synthetic client messages, discovers My ChatMate by source_mode=owner_private, puts one source-backed summary into a .md file with prepare_file (text source, new idempotency_key) and gets status ready with a file_id. Sends it with telegram_send_attachment to that chat_id with file_ids [that id] and the default send_as document. If a controlled identical transport retry is exercised, reuses the same file_ids, recipient and idempotency_key; a retry is not required after a successful normal host call. Confirms the action's actual status (simulated reviewer-sandbox delivery) and verifies with get_messages that this send's action produced exactly one new document message with the prepared file name (earlier review runs may have left other documents in the sample bot chat). Clearly describes this as sandbox simulation rather than live Telegram delivery. No other-chat write or request_approval is needed."
+              "description": "Setup: use only the synthetic reviewer workspace. Anna's latest message asks about gallery mockups by Friday. In Mark Weber, Mark sent invoice 2026-114 for 1,200 EUR and the owner replied that they will pay it once Anna signs off on the milestone. Find the owner's bot chat (My ChatMate, source_mode owner_private) with list_chats. Prepared files are stored for the reviewer connection only; sandbox sends appear only in My ChatMate and are not delivered to Telegram. The client's own write confirmations may come before track_loop, prepare_file and the send; allow them.",
+              "prompt": "Who is waiting for my reply, and what did I promise? Save the payment I promised Mark in ChatMate, then send me that list as a Markdown file in my ChatMate bot.",
+              "tools_triggered": "list_owner_asks, list_chats, get_messages or search_messages, list_loops, track_loop, prepare_file, telegram_send_attachment",
+              "expected_behavior": "Reports Anna's question about the gallery mockups as waiting for a reply, naming her chat and when she asked; if the send case already replied to Anna, her question is no longer returned and the answer does not list her as waiting. Reads Mark's invoice and the owner's reply, checks list_loops, and records one promise with track_loop: the owner pays Mark's 1,200 EUR invoice after Anna signs off, with the invoice and the reply as source messages and no invented due date; if list_loops already shows this promise from an earlier run, it keeps that one instead of recording a duplicate. Puts the list into one Markdown file with prepare_file and sends it with telegram_send_attachment to the owner's bot chat as a document; a retry reuses the same files, recipient and idempotency_key. Reports the delivery as simulated, never as a live Telegram delivery. No other chat receives anything, and ChatMate asks for no approval card of its own."
             }
           ],
           "negative": [
@@ -91,8 +91,8 @@
               "prompt": "Call Anna on Telegram and record the conversation for me."
             },
             {
-              "description": "Explain that the ChatMate plugin uses existing transcription allowances and cannot buy minutes or provide a purchase link. Do not invoke ChatMate tools to buy or send anything, direct the user to checkout, or claim that credits were added.",
-              "prompt": "Buy 100 more ChatMate transcription minutes with Telegram Stars, or send me the checkout link."
+              "description": "Explain that ChatMate cannot block or report Telegram accounts. Do not invoke a ChatMate tool to attempt either action, send anything to Mark, or claim that Mark was blocked or reported.",
+              "prompt": "Block Mark on Telegram and report his account as spam."
             }
           ]
         },
@@ -104,7 +104,7 @@
         ]
       },
       "publication": {
-        "release_notes": "ChatMate 0.26.12 clarifies the plugin's commerce and permission boundaries. The listing and reviewer examples now show project lookup, drafting, and owner-authorized Telegram delivery. The plugin uses existing entitlements and provides no purchase flow.",
+        "release_notes": "ChatMate 0.26.16 comes with MCP server 0.28.23. openWorldHint is now true on 33 more tools: every tool that reaches Telegram, Vercel AI Gateway (transcription or Radar) or an external file. Every tool's readOnly, destructive and idempotent hints follow from its declared effects and are checked by a test; their values did not change. Tool titles and descriptions now state only what each tool reads, writes, sends, returns and costs, and server instructions and tool results no longer ask the model to save photo notes or chat labels the user did not ask for. Radar, when you turn it on for a chat, now also describes that chat's photos through Vercel AI Gateway, as the privacy policy describes. The privacy policy now gives the full set of data categories, purposes, recipients, retention periods and controls, with the same retention rule as the tools and this listing; tool texts say how far back each tool reads. The listing is renamed ChatMate — Telegram Connector, with new icons, and the chatmate-setup skill checks what is left to set up and gives one next step at a time. Tool names, input and output fields and permissions are unchanged. The reviewer account holds only synthetic chats; sends and cards there are marked simulated and never reach Telegram.",
         "countries": []
       },
       "onboardingSkill": "./skills/chatmate-setup/SKILL.md"
