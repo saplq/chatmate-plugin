@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "chatmate",
-  "version": "0.26.16",
+  "version": "0.26.17",
   "description": "Connects your AI to your Telegram through your personal ChatMate bot: read the chats you connected, give tasks in the bot, and get answers, drafts and results back in Telegram.",
   "author": {
     "name": "ChatMate",
@@ -36,9 +36,7 @@
           "What did people write to me on Telegram over the last few days?",
           "Find the Telegram message where we agreed on the terms and the start date."
         ],
-        "brandColor": "#111111",
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/logo.png"
+        "brandColor": "#111111"
       },
       "review": {
         "demo_recording_url": "https://www.getchatmate.com/demo/chatmate-demo.mp4",
@@ -99,7 +97,7 @@
         ]
       },
       "publication": {
-        "release_notes": "ChatMate 0.26.16 comes with MCP server 0.28.23. openWorldHint is now true on 33 more tools: every tool that reaches Telegram, Vercel AI Gateway (transcription or Radar) or an external file. Every tool's readOnly, destructive and idempotent hints follow from its declared effects and are checked by a test; their values did not change. Tool titles and descriptions now state only what each tool reads, writes, sends, returns and costs, and server instructions and tool results no longer ask the model to save photo notes or chat labels the user did not ask for. Radar, when you turn it on for a chat, now also describes that chat's photos through Vercel AI Gateway, as the privacy policy describes. The privacy policy now gives the full set of data categories, purposes, recipients, retention periods and controls, with the same retention rule as the tools and this listing; tool texts say how far back each tool reads. The listing is renamed ChatMate — Telegram Connector, with new icons, and the chatmate-setup skill checks what is left to set up and gives one next step at a time. Tool names, input and output fields and permissions are unchanged. The reviewer account holds only synthetic chats; sends and cards there are marked simulated and never reach Telegram.",
+        "release_notes": "ChatMate 0.26.17 comes with MCP server 0.28.23. openWorldHint is now true on 33 more tools: every tool that reaches Telegram, Vercel AI Gateway (transcription or Radar) or an external file. Every tool's readOnly, destructive and idempotent hints follow from its declared effects and are checked by a test; their values did not change. Tool titles and descriptions now state only what each tool reads, writes, sends, returns and costs, and server instructions and tool results no longer ask the model to save photo notes or chat labels the user did not ask for. Radar, when you turn it on for a chat, now also describes that chat's photos through Vercel AI Gateway, as the privacy policy describes. The privacy policy now gives the full set of data categories, purposes, recipients, retention periods and controls, with the same retention rule as the tools and this listing; tool texts say how far back each tool reads. The listing is renamed ChatMate — Telegram Connector, with new icons, and the chatmate-setup skill checks what is left to set up and gives one next step at a time. Tool names, input and output fields and permissions are unchanged. The reviewer account holds only synthetic chats; sends and cards there are marked simulated and never reach Telegram.",
         "countries": []
       },
       "onboardingSkill": "./skills/chatmate-setup/SKILL.md"
