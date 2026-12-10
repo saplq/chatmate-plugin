@@ -86,7 +86,7 @@ Nothing you write reaches the bot before `finish_answer`. Task fields and Stop: 
 
 ## Act in Telegram
 
-The owner's explicit request for the exact action and recipient authorizes it; if the owner or your AI app denies an action, report it and stop. Before you send a file, a poll, a list or any other message to a Telegram chat, or edit, pin, react or delete there, read [act-in-telegram.md](act-in-telegram.md): which format to choose, how to send files, and how native tools and proposal cards work.
+The owner's explicit request for the exact action and recipient authorizes it; if the owner or your AI app denies an action, report it and stop. Before you send a file, a poll, a list or any other message to a Telegram chat, or edit, pin, react or delete there, read [choose-format.md](choose-format.md) for which format to choose, [send-files.md](send-files.md) for files and [act-in-telegram.md](act-in-telegram.md) for how native tools and proposal cards work.
 
 ## Reply or draft in the owner's voice
 

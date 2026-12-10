@@ -9,7 +9,9 @@ This file holds the message fields, how to read a message and the service event 
 - [reference-actions.md](reference-actions.md): native Telegram actions and their flat calls.
 - [reference-approvals.md](reference-approvals.md): owner-confirmed actions and who is waiting for a reply.
 - [reference-digest.md](reference-digest.md): daily digest memory.
-- [reference-files.md](reference-files.md): photos and documents, sending files, attachment errors and limits.
+- [reference-attachments.md](reference-attachments.md): photos and documents.
+- [reference-files.md](reference-files.md): sending files.
+- [reference-attachment-errors.md](reference-attachment-errors.md): attachment errors and limits.
 - [reference-errors.md](reference-errors.md): errors, limits and paging, conversation and participant retrieval, rich conversation context.
 
 ## Message fields
