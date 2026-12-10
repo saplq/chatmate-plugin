@@ -1,3 +1,7 @@
+# Daily digest memory
+
+Part of the ChatMate data reference: [reference.md](reference.md).
+
 ## Daily digest memory
 
 `begin_digest_review`, `compare_digest_review` and `finish_digest_review` form the daily series for a scheduled morning digest outside claimed bot tasks, or a direct provider follow-up of that series. It does not run for an ad hoc "who is waiting" question, a claimed owner-bot task or `review.due` loop maintenance. A bot task instead reads the prior bot report as data, checks fresh messages and uses `finish_answer` with its task IDs.

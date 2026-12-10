@@ -1,3 +1,0 @@
-## People
-
-`list_people` returns people who wrote or reacted in the stored history of the connected chats, most recently active first: `person_id`, `display_name`, `username`, `is_owner`, `is_bot`, `messages` and `reactions` counts, `first_seen`, `last_seen`, and up to 20 `chats` with their own counts. `query` matches part of a name or @username. Names are what Telegram showed at the time and can repeat; telling people apart by `username` and `chats` is more reliable. Chat events such as joins are not counted as messages. `next_cursor` continues a people list: pass it as `cursor` and repeat the same `query` and `chat_ids`; you can omit `limit` on continuation.
