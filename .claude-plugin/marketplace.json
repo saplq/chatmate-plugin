@@ -1,8 +1,7 @@
 {
   "name": "chatmate",
   "owner": {
-    "name": "ChatMate",
-    "url": "https://www.getchatmate.com"
+    "name": "ChatMate"
   },
   "metadata": {
     "description": "ChatMate plugin for Claude Code: the ChatMate connector with the chatmate and chatmate-setup skills."
@@ -12,8 +11,7 @@
       "name": "chatmate",
       "source": "./",
       "description": "Read, search and answer the Telegram chats you connect, through your own ChatMate bot: catch up, find agreements and files, and draft replies in your style.",
-      "category": "productivity",
-      "homepage": "https://www.getchatmate.com/connect"
+      "category": "productivity"
     }
   ]
 }
