@@ -5,7 +5,7 @@ description: Prepares announcements for the owner's Telegram groups and opens Ch
 
 # ChatMate: group announcements
 
-ChatMate shows the owner what waits for them across their channels and the Telegram groups connected to their personal ChatMate bot, and drafts announcements for those groups. Forum topics are in [topics.md](topics.md), refused calls and plan limits in [refusals.md](refusals.md).
+ChatMate shows the owner what waits for them across their channels and the Telegram groups connected to their personal ChatMate bot, and drafts announcements for those groups. Forum topics are in [reference.md](reference.md), refused calls and plan limits in [reference-errors.md](reference-errors.md).
 
 ## Rules
 
@@ -36,7 +36,7 @@ On a group's page the view's context names `screen` `group`, the `tab`, the `gro
 - «Что в группе Team?»: `channels` with view `group`, its `groupId` and tab `for_you`.
 - «Покажи объявления группы»: `channels` with view `group`, its `groupId` and tab `announcements`.
 - «Набросай объявление про встречу в пятницу»: `post_draft` with the `groupId` and the text.
-- «Объяви в теме Расписание», «Объяви в новой теме Анонсы», «Перенеси его в общую тему»: see [topics.md](topics.md).
+- «Объяви в теме Расписание», «Объяви в новой теме Анонсы», «Перенеси его в общую тему»: see [reference.md](reference.md).
 - «Сделай опрос в группе про время встречи»: `post_draft` with the `groupId`, `format: "poll"`, the question as `body` and the answers in the poll's `options`.
 - «Поправь это объявление»: `post_draft` with `open.postId`, `open.version` and only the asked change.
 - «Пришли мне тест»: `post_test` with `open.postId` and `open.version`.

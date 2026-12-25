@@ -11,11 +11,11 @@ If the tools named here are missing from this connection, channels are not open 
 
 Read the file for the task before you act:
 
-- [formats.md](formats.md): Rich posts, polls, button colours, photos and files, new images.
-- [private-answers.md](private-answers.md): buttons whose answer only the reader who tapped sees, gifts for subscribers, quizzes, funnels.
-- [plan-and-publish.md](plan-and-publish.md): the plan, the queue, tests, publishing, and changing, pinning or deleting a published post.
-- [ideas.md](ideas.md): post ideas, an idea every day, the channel's past posts.
-- [refusals.md](refusals.md): what a refused call means, limits included.
+- [choose-format.md](choose-format.md): Rich posts, polls, button colours, photos and files, new images.
+- [reference-answers.md](reference-answers.md): buttons whose answer only the reader who tapped sees, gifts for subscribers, quizzes, funnels.
+- [act-in-telegram.md](act-in-telegram.md): the plan, the queue, tests, publishing, and changing, pinning or deleting a published post.
+- [reference.md](reference.md): post ideas, an idea every day, the channel's past posts.
+- [reference-errors.md](reference-errors.md): what a refused call means, limits included.
 
 ## Rules
 

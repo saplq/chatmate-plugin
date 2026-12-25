@@ -64,6 +64,6 @@ Telegram gives bots no channel history: ChatMate has the posts made in it, those
 Offer the import when you first write for a channel without one, since you match its style by those posts; the channel's page shows the same steps under «Прошлые посты»:
 
 1. In Telegram Desktop or Telegram for Mac, open the channel and choose Export chat history with photos, videos and files turned off.
-2. Send `messages.html`, or `result.json`, or a zip of the export, up to 20 MB, to the personal ChatMate bot.
+2. Send the main HTML or JSON file of the export, or a zip of it, up to 20 MB, to the personal ChatMate bot.
 
 ChatMate takes the 500 newest posts with text, for the channel's own page only. Until then, ask what the channel is about and who reads it.
