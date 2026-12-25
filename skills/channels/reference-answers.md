@@ -91,6 +91,6 @@ When the owner asks how it goes, read `post_reveal` with only `postId` and give 
 
 ## Set up in the app
 
-Under a post in ChatMate's editor the owner picks a ready scenario («Дай», gift, read more, promo code, quiz, funnel) or their own button and fills it in by hand; the app saves it by itself. While it is not finished, the context carries it as `open.setup`: `scenario` and `reveals`, the list as it stands.
+Under a post in ChatMate's editor the owner picks a ready scenario («Дай», gift, read more, promo code, quiz, funnel) or their own button and fills it in by hand; the app saves it by itself. While it is not finished, the context carries it as the `setup` of `open`: `scenario` and `reveals`, the list as it stands.
 
-«Заполни» means write every empty text for this post in the channel's voice, keep the keys, order, audiences and `show`, leave what the owner wrote, and save the whole list with one `post_reveal`, passing `open.setup.sources` along when it is there. Ask once for what only the owner has: the gift, the code, the link. The app shows the result by itself, so do not open the post again.
+«Заполни» means write every empty text for this post in the channel's voice, keep the keys, order, audiences and `show`, leave what the owner wrote, and save the whole list with one `post_reveal`, passing the `sources` of that `setup` along when they are there. Ask once for what only the owner has: the gift, the code, the link. The app shows the result by itself, so do not open the post again.

@@ -17,7 +17,7 @@ The rules of [SKILL.md](SKILL.md) apply here too. Ideas are yours to find, in wh
 - «Какие идеи у меня есть?»: `posts` with `status: ["idea"]`, or `status: ["parked"]` for the ones put aside.
 - «Открой идеи»: `channels` with view `channel`, the `channelId` and tab `ideas`.
 - «Объедини вторую и третью»: `author_material`, `post_draft` with the `ideaId` of one, then `post_idea` with the other's `ideaId` and status `dropped`.
-- «Напиши пост по второй идее»: `author_material`, then `post_draft` with the `ideaId` of `visible.ideas` `n` 2 and the whole post.
+- «Напиши пост по второй идее»: `author_material`, then `post_draft` with the `ideaId` of `n` 2 among the ideas in view and the whole post.
 - «Отложи её», «Не надо вторую», «Верни её»: `post_idea` with that `ideaId` and status `parked`, `dropped` or `new`.
 - «Пришли идею в бот»: `post_idea` with one idea and `deliver: "bot"`.
 - «Придумывай мне идею каждый день»: a scheduled task in this app, see An idea every day.
@@ -30,7 +30,7 @@ The rules of [SKILL.md](SKILL.md) apply here too. Ideas are yours to find, in wh
 2. Add what this conversation and your memory of the owner hold.
 3. When that is thin or the channel lives on news, offer to look the topic up with your own search, and search after a yes. ChatMate never searches the web.
 4. Ask one or two short questions about the owner's own experience. An answer worth a post is an idea of its own.
-5. Save 3 to 5 with `post_idea` and `deliver: "ideas"`, each with a short title, a few lines on what the post says, why it fits now (`reason`) and where it came from (`source.kind`, listed below). Then say in one line that they are in «Идеи». Keep them in the chat only if the owner asks just to discuss. `deliver: "bot"` sends exactly one idea to the owner's bot, only when asked.
+5. Save 3 to 5 with `post_idea` and `deliver: "ideas"`, each with a short title, a few lines on what the post says, why it fits now (`reason`) and where it came from (the source's `kind`, listed below). Then say in one line that they are in «Идеи». Keep them in the chat only if the owner asks just to discuss. `deliver: "bot"` sends exactly one idea to the owner's bot, only when asked.
 
 For several channels pass `channelIds`: each gets its own idea, linked as one thought.
 
@@ -43,7 +43,7 @@ Two ways, and the owner may use both.
 
 ## Where an idea came from
 
-`source.kind` is one of these:
+The source's `kind` is one of these:
 
 - `chat` or `group`: the owner's chats in `author_material`.
 - `comments`: the comments under the channel's posts.

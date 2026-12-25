@@ -13,16 +13,16 @@ The rules of [SKILL.md](SKILL.md) apply here too: every action below needs the o
 
 ## Requests before publishing
 
-- «Пришли мне тест»: `post_test` with `open.postId` and `open.version`.
-- «Опубликуй сейчас, без звука»: `post_publish` with `open.postId`, `open.version`, `at: "now"` and `silent: true`.
+- «Пришли мне тест»: `post_test` with the open post's `postId` and `version`.
+- «Опубликуй сейчас, без звука»: `post_publish` with the open post's `postId`, `version`, `at: "now"` and `silent: true`.
 - «Поставь на завтра в 10»: `post_publish` with `at` as the local time.
 - «Перенеси его на среду, 10:00»: `post_publish` with the scheduled post, its version and the new `at`.
-- «Поставь эти в очередь, тихо»: one `post_publish` with `items` for `selected.postIds`, each `at: "next_slot"`, and `silent: true`.
+- «Поставь эти в очередь, тихо»: one `post_publish` with `items` for the picked posts, each `at: "next_slot"`, and `silent: true`.
 - «Разложи черновики на неделю»: `posts` with `status: ["draft"]`, then `post_plan` with `items` at local times or `next_slot`, then ask once «Подтвердить?».
 - «Да» after a plan: `post_publish` with the same posts, their new versions and `at: "planned"`.
 - «Сними его с расписания, пусть ждёт в плане»: `post_plan` with that post in `items` and `unschedule: true`.
 - «Отмени публикацию» of a scheduled post: `post_publish` with that `postId`, its version and `at: null`.
-- «Слоты по будням в 9 и 18»: `post_plan` with `queue` for the channel, one slot entry with days 1 to 5 and times 09:00 and 18:00.
+- «Слоты по будням в 9 и 18»: `post_plan` with `queue` for the channel, one slot entry with days 1 to 5 and the times 9 and 18 o'clock.
 - «Когда лучше публиковать?»: `channels` with view `channel` and tab `queue`; offer `bestTime` once as its `note` says, else the free slots.
 - «Удали этот черновик»: `post_delete` with that post.
 

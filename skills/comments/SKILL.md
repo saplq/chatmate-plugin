@@ -18,7 +18,7 @@ Comments under the owner's channel posts live in the channel's discussion group,
 
 ## What is open
 
-On the Комментарии tab the view's context names the comment the owner picked (`comment.commentId` and its post's `postMessageId`). «Ответь ему», «удали это» mean that comment: read it with `comments` before acting. Without that context, or for several comments («эти»), read with `comments` and ask once if it is unclear which ones the owner means.
+On the Комментарии tab the view's context names the comment the owner picked (`comment`, with its `commentId` and its post's `postMessageId`). «Ответь ему», «удали это» mean that comment: read it with `comments` before acting. Without that context, or for several comments («эти»), read with `comments` and ask once if it is unclear which ones the owner means.
 
 ## Requests
 

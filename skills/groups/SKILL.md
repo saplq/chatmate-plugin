@@ -26,9 +26,9 @@ For «что меня ждёт», name the people and what each one waits for, m
 
 ## What is open
 
-On a group's page the view's context names `screen` `group`, the `tab`, the `groupId` and the group's title, the announcements in view numbered (`visible.posts`, `n` from 1) and the open announcement (`open.postId`, `open.version`, `open.text`). It never names who waits or what they wrote: read that with `channels` with view `group`.
+On a group's page the view's context names `screen` `group`, the `tab`, the `groupId` and the group's title, the announcements in view numbered (the `posts` of `visible`, `n` from 1) and the open announcement (`open`, with its `postId`, `version` and `text`). It never names who waits or what they wrote: read that with `channels` with view `group`.
 
-«Это объявление» is `open.postId`, «второе» is `n` 2 in `visible.posts`. Without context, `posts` with the `groupId` lists the group's announcements, the one changed last first.
+«Это объявление» is the open announcement, «второе» is `n` 2 of those in view. Without context, `posts` with the `groupId` lists the group's announcements, the one changed last first.
 
 ## Requests
 
@@ -38,9 +38,9 @@ On a group's page the view's context names `screen` `group`, the `tab`, the `gro
 - «Набросай объявление про встречу в пятницу»: `post_draft` with the `groupId` and the text.
 - «Объяви в теме Расписание», «Объяви в новой теме Анонсы», «Перенеси его в общую тему»: see [reference.md](reference.md).
 - «Сделай опрос в группе про время встречи»: `post_draft` with the `groupId`, `format: "poll"`, the question as `body` and the answers in the poll's `options`.
-- «Поправь это объявление»: `post_draft` with `open.postId`, `open.version` and only the asked change.
-- «Пришли мне тест»: `post_test` with `open.postId` and `open.version`.
-- «Опубликуй сейчас»: `post_publish` with `open.postId`, `open.version` and `at: "now"`.
+- «Поправь это объявление»: `post_draft` with the open announcement's `postId`, `version` and only the asked change.
+- «Пришли мне тест»: `post_test` with the open announcement's `postId` and `version`.
+- «Опубликуй сейчас»: `post_publish` with the open announcement's `postId`, `version` and `at: "now"`.
 - «Поставь на пятницу в 9»: `post_publish` with `at` as the local time.
 - «Опубликуй и закрепи»: `post_publish` with `at: "now"` and `post_pin` with `pin: true`.
 - «Закрепи правила»: `post_pin` with that announcement and `pin: true`.
