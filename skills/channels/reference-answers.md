@@ -1,6 +1,6 @@
 # Buttons with a private answer
 
-A button whose answer only the person who tapped sees: the rest of a story («Читать дальше»), a file, a promo code, quiz answers. The rules of [SKILL.md](SKILL.md) apply here too.
+A button whose answer only the person who tapped sees: the rest of a story («Читать дальше»), a file, a promo code, quiz answers. The rules of the main skill file apply here too.
 
 ## Contents
 

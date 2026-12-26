@@ -1,6 +1,6 @@
 # Forum topics
 
-In a group with forum topics an announcement goes to one topic. The rules of [SKILL.md](SKILL.md) apply here too.
+In a group with forum topics an announcement goes to one topic. The rules of the main skill file apply here too.
 
 - «Объяви в теме Расписание»: `channels` with view `group` for the topic names, then `post_draft` with the `groupId`, the text and `topic`.
 - «Объяви в новой теме Анонсы»: `post_draft` with the `groupId`, the text, `topic` and `createTopic: true`.

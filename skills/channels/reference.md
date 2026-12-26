@@ -1,6 +1,6 @@
 # Ideas and the channel's past posts
 
-The rules of [SKILL.md](SKILL.md) apply here too. Ideas are yours to find, in what ChatMate has and what you know. Never invent facts about the owner, their numbers or their plans.
+The rules of the main skill file apply here too. Ideas are yours to find, in what ChatMate has and what you know. Never invent facts about the owner, their numbers or their plans.
 
 ## Contents
 
@@ -21,7 +21,7 @@ The rules of [SKILL.md](SKILL.md) apply here too. Ideas are yours to find, in wh
 - «Отложи её», «Не надо вторую», «Верни её»: `post_idea` with that `ideaId` and status `parked`, `dropped` or `new`.
 - «Пришли идею в бот»: `post_idea` with one idea and `deliver: "bot"`.
 - «Придумывай мне идею каждый день»: a scheduled task in this app, see An idea every day.
-- «Пусть бот каждый день присылает идею в 9:00», «Больше не присылай»: `post_idea` with the `channelId` and `dailyAt: "09:00"` or `dailyAt: null`, alone.
+- «Пусть бот каждый день присылает идею в девять утра», «Больше не присылай»: `post_idea` with the `channelId` and `dailyAt` set to that time (hours and minutes in digits, two each) or to null, alone.
 - «Загрузи старые посты канала»: see The channel's past posts.
 
 ## Find ideas

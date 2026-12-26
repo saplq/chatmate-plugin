@@ -1,6 +1,6 @@
 # Formats, photos and files
 
-How a channel post is laid out and how files get into it. The rules of [SKILL.md](SKILL.md) apply here too.
+How a channel post is laid out and how files get into it. The rules of the main skill file apply here too.
 
 ## Contents
 

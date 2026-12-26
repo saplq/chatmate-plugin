@@ -1,6 +1,6 @@
 # Plan, test, publish and change published posts
 
-The rules of [SKILL.md](SKILL.md) apply here too: every action below needs the owner's own request for that post.
+The rules of the main skill file apply here too: every action below needs the owner's own request for that post.
 
 ## Contents
 
@@ -16,7 +16,7 @@ The rules of [SKILL.md](SKILL.md) apply here too: every action below needs the o
 - «Пришли мне тест»: `post_test` with the open post's `postId` and `version`.
 - «Опубликуй сейчас, без звука»: `post_publish` with the open post's `postId`, `version`, `at: "now"` and `silent: true`.
 - «Поставь на завтра в 10»: `post_publish` with `at` as the local time.
-- «Перенеси его на среду, 10:00»: `post_publish` with the scheduled post, its version and the new `at`.
+- «Перенеси его на среду, на десять утра»: `post_publish` with the scheduled post, its version and the new `at`.
 - «Поставь эти в очередь, тихо»: one `post_publish` with `items` for the picked posts, each `at: "next_slot"`, and `silent: true`.
 - «Разложи черновики на неделю»: `posts` with `status: ["draft"]`, then `post_plan` with `items` at local times or `next_slot`, then ask once «Подтвердить?».
 - «Да» after a plan: `post_publish` with the same posts, their new versions and `at: "planned"`.
