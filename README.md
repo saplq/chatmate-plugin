@@ -1,6 +1,6 @@
 # ChatMate
 
-ChatMate connects your AI app to your Telegram: the private chats and groups you choose, and your own channels. Create your personal bot in [@chatmate_agent](https://t.me/chatmate_agent), connect private chats through Telegram's Chat Automation, add the bot to groups or make it an admin of your channel, then approve the ChatMate connection in your AI app with Telegram sign-in. For your requests, ChatMate supplies the messages and the Telegram actions, and the model in your AI app does the reasoning. The features where ChatMate uses a model of its own are listed under Data.
+ChatMate connects your AI app to the Telegram chats you choose. Create your personal bot in [@chatmate_agent](https://t.me/chatmate_agent), connect private chats through Telegram's Chat Automation or add the bot to groups, then approve the ChatMate connection in your AI app with Telegram sign-in. For your requests, ChatMate supplies the messages and the Telegram actions, and the model in your AI app does the reasoning. The features where ChatMate uses a model of its own are listed under Data.
 
 Ask what someone wrote, find an agreement with its context, read voice messages, photos and documents, see who is waiting for your reply, or draft a reply in your usual style. An explicit request can send a message, a file or another supported Telegram action to a connected chat. Your AI app's own permissions, your connection's access and Telegram's rules still apply, and messages from other people never authorize actions.
 
