@@ -63,9 +63,7 @@ Message fields and reading a message: [reference.md](reference.md). People acros
 - Plain text to a connected Business chat (as the owner) or group (as their bot): `send_to_chat`.
 - Files, polls, lists, rich messages, places, contacts, media, reactions, pins, edits: `prepare_file` and the native Telegram tools (such as `telegram_send_poll`).
 
-ChatMate cannot read history from before a chat was connected, secret chats or other people's channels, edit or delete other people's messages in chats, pay, or reach anyone outside the connected chats.
-
-Posts for the owner's own Telegram channel, announcements for their groups and the comments under channel posts have tools and skills of their own: `channels`, `groups` and `comments`. An ordinary message or reply in a group stays here.
+ChatMate cannot read history from before a chat was connected, secret chats or other people's channels, edit or delete other people's messages in chats, pay, or reach anyone outside the connected chats. Posts for the owner's own Telegram channel, announcements for their groups and the comments under channel posts have tools and skills of their own: `channels`, `groups` and `comments`. An ordinary message or reply in a group stays here.
 
 Use existing account entitlements and explain allowance limits neutrally. Do not offer upgrades, start a purchase, give payment links, or promote or sell digital products or services through ChatMate. Summarizing messages about payments and tracking commitments from connected chats is fine.
 

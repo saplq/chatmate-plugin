@@ -5,15 +5,7 @@ description: Use when the owner asks to set up, check or finish ChatMate, or a C
 
 # ChatMate setup check
 
-Find the one step the owner has left, say it plainly, then get out of the way. Write in the language of the owner's message. Never name tools, fields or numbers to the owner, never mention other AI apps or purchases, and never ask for a code, password or token: the owner signs in and taps Allow themselves.
-
-## Button names
-
-The names below are the English ones. The bot shows them in English, Russian, Ukrainian, Spanish, Portuguese or French.
-
-- When the status check returns the bot's own names, use those word for word.
-- Otherwise translate the name into the owner's language and say where the button is or what it does, because the bot's wording can differ a little.
-- For an owner who writes in any other language, keep the English names.
+Find the one step the owner has left, say it plainly, then get out of the way. Write in the language of the owner's message, with the button names as the last section says. Never name tools, fields or numbers to the owner, never mention other AI apps or purchases, and never ask for a code, password or token: the owner signs in and taps Allow themselves.
 
 ## Check
 
@@ -42,3 +34,11 @@ The names below are the English ones. The bot shows them in English, Russian, Uk
 - History starts when a chat is connected. Earlier messages, secret chats and other people's channels never arrive. The owner's own channel is connected on ChatMate's channel screen, with the `channels` skill.
 - ChatMate keeps new messages from connected chats, with their transcripts and file copies, for 30 days. Beyond that, each chat that stays connected keeps its latest 100 messages for up to 12 months. A turned-off chat keeps only 30 days.
 - Say a step is done only when the check shows it.
+
+## Button names
+
+The names above are the English ones. The bot shows them in English, Russian, Ukrainian, Spanish, Portuguese or French.
+
+- When the status check returns the bot's own names, use those word for word.
+- Otherwise translate the name into the owner's language and say where the button is or what it does, because the bot's wording can differ a little.
+- For an owner who writes in any other language, keep the English names.
