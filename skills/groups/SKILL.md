@@ -45,14 +45,18 @@ On a group's page the view's context names `screen` `group`, the `tab`, the `gro
 - «Опубликуй и закрепи»: `post_publish` with `at: "now"` and `post_pin` with `pin: true`.
 - «Закрепи правила»: `post_pin` with that announcement and `pin: true`.
 - «Закрой опрос»: `post_close_poll` with that announcement, then the final results in words.
+- «Исправь вышедшее объявление»: `post_edit_published` with its `postId`, its version and the whole corrected text.
+- «Пусть удалится через сутки»: `post_publish` with `deleteAfter` 1440, or `post_delete` with `after` 1440 for one already out.
 
 ## Announcements
 
 `post_draft` with a `groupId` instead of a `channelId` drafts an announcement for that group and never sends it. Write it in the owner's voice and the group's language. Swear only if the owner asks for it or their earlier announcements in that group do; the owner's chats never bring swearing in. To change it, pass its `postId` and `version` from the last result, and change only what the owner asked.
 
 - **Publish and schedule.** `post_publish` sends it now or at a local time. Groups have no slots: give an exact time. `post_plan` lays several announcements out without sending, then ask once whether to confirm.
-- **Pin.** `post_pin` with `pin: true` keeps it at the top of the group (rules, a FAQ); a draft or scheduled announcement is pinned once it goes out. The bot needs the group's right to pin messages.
-- **Delete.** A published announcement, a forum topic's too, leaves the group with `post_delete` and `deletePublishedMedia: true`; Telegram lets the bot delete it within 48 hours of its publication. A draft is deleted from ChatMate with its version.
+- **Files and layout.** An announcement takes photos, videos, files and a Rich layout like a channel post; the channels skill says how.
+- **Change.** A published announcement changes in place with `post_edit_published`: read it with `posts` first. A poll cannot change.
+- **Pin.** `post_pin` with `pin: true` keeps it at the top of the group (rules, a FAQ), and `until` ends the pin by itself; a draft or scheduled announcement is pinned once it goes out. The bot needs the group's right to pin messages.
+- **Delete.** A published announcement, a forum topic's too, leaves the group with `post_delete` and `deletePublishedMedia: true`; Telegram lets the bot delete it within 48 hours of its publication. It can also delete itself at a time the owner names, at most 47 hours after it goes out. A draft is deleted from ChatMate with its version.
 - **Poll.** A poll or quiz has plain `body` text up to 300 characters and 1 to 12 `options`, without `membersOnly`, which is for channels. Once out it cannot change; `post_close_poll` ends the voting and returns the results.
 - **Test.** `post_test` goes only to the owner in their personal bot chat and is removed about 30 minutes after delivery. It returns a short delivery status rather than another draft card, and `statusOnly: true` checks its progress. If the bot cannot write, ask the owner to open it and press Start. Never send to the group or resend an uncertain test as a fallback.
-- **Copy.** `post_draft` with `copyFrom` and a `groupId` turns a channel post or another announcement into a new draft for the group; files and Rich layouts copy to channels only.
+- **Copy.** `post_draft` with `copyFrom` and a `groupId` turns a channel post or another announcement into a new draft for the group, with its files and layout.

@@ -11,9 +11,9 @@ If the tools named here are missing from this connection, channels are not open 
 
 Read the file for the task before you act. Each is a Markdown file beside this one, named here without its ending:
 
-- `choose-format`: Rich posts, polls, button colours, photos and files, new images.
+- `choose-format`: Rich posts, polls, button colours, how a post looks, a post that answers another one, photos and files, new images.
 - `reference-answers`: buttons whose answer only the reader who tapped sees, gifts for subscribers, quizzes, funnels.
-- `act-in-telegram`: the plan, the queue, tests, publishing, and changing, pinning or deleting a published post.
+- `act-in-telegram`: the plan, the queue, tests, publishing, a post that deletes itself, and changing, pinning or deleting a published post.
 - `reference`: post ideas, an idea every day, the channel's past posts.
 - `reference-errors`: what a refused call means, limits included.
 
@@ -32,7 +32,7 @@ Read the file for the task before you act. Each is a Markdown file beside this o
 Read with `posts` and `channel_history`, which draw nothing. Open with `channels` only when the owner wants to see a screen. Change with `post_draft` and the other post tools; the result shows itself in a card or in the open workspace.
 
 - `posts` lists the owner's posts one row each (id, version, status, time, title), the one changed last first. `status: ["idea"]` lists the saved ideas, `query` finds a word, `from` and `to` a time range, and `postId` alone returns one post in full for an edit.
-- `channel_history` reads the channel's own posts, 20 at a time: pass `next` as `offset` for older ones, `query` for a topic. Without `channelId` it lists the channels and their ids without opening anything.
+- `channel_history` reads the channel's own posts, 20 at a time: pass `next` as `offset` for older ones, `query` for a topic. Its first page also tells the channel's subscribers. Without `channelId` it lists the channels and their ids without opening anything.
 - `channels` with view `channel` and a `tab` (`posts`, `queue`, `ideas`, `comments`) opens that tab; with `postId`, that post. Without a view it opens the start screen, which the groups skill covers.
 
 When the owner has several channels, ask which one only if neither their words nor the open view say.
@@ -54,10 +54,11 @@ While ChatMate's channel view is open, its context names what the owner sees: `s
 - «Удали старые черновики»: `posts` with `status: ["draft"]` (`updatedAt` is the last change), name the ones you mean, and on yes `post_delete` for each.
 - «Открой черновик про маяк»: `posts` with `query: "маяк"`, then `channels` with view `channel` and that `postId`.
 - «Покажи, что запланировано»: `channels` with view `channel` and tab `queue`.
+- «Сколько подписалось за неделю?»: `channel_history` with the `channelId`; its `subscribers` hold the number now and how it changed since yesterday, last week and last month. For the growth day by day add `subscriberDays`. ChatMate counts from the day it names in `since`: say so when the owner asks about an earlier time, and never guess.
 
 ## Write a post
 
-«Напиши пост про запуск»: before a new post, call `author_material` with the `channelId` and the topic if the owner named one. It returns the owner's own moments, voice and the questions people ask them, from their Telegram chats, and the method for turning them into a post of their own. Follow it; never quote, name or identify other people or chats in a post. Then save the whole post with `post_draft`, in Markdown.
+«Напиши пост про запуск»: before a new post, call `author_material` with the `channelId` and the topic if the owner named one. It returns the owner's own moments, voice and the questions people ask them, from their Telegram chats. Build the post on what is there, the way this section describes; never quote, name or identify other people or chats in a post. Then save the whole post with `post_draft`, in Markdown.
 
 Write the channel's next post in the owner's own voice. Its own posts set the length, paragraph rhythm, case, words, formatting and emoji; without them, the owner's chats do. First see what makes those posts theirs: how they open, their turns of speech and slang, asides in brackets, how they joke. Write with those turns, not in neutral news language; a line any channel could have printed is a line to rewrite. Go by the posts of this one's kind and size: news in two lines stays two lines. Their style wins over generic good writing: lowercase stays lowercase, no emoji stays no emoji. Swear only where the channel's own posts do or the owner asks for it in that post; the owner's chats never bring swearing in.
 
@@ -76,11 +77,11 @@ Pass the current `postId` and `version` to `post_draft` and change only what the
 - «Сократи этот пост»: `post_draft` with the open post's `postId`, `version` and the shortened text, everything else as it was.
 - «Сделай эту кнопку зелёной»: `post_draft` with the open post, changing only the touched button to `style: "success"`.
 - «Верни прошлый вариант»: `post_draft` with `postId`, `version` and `restore`. ChatMate keeps up to 20 earlier versions of a draft. One whose file expired cannot come back: offer to add the file again.
-- «Скопируй в тестовый канал»: `post_draft` with `copyFrom` and that `channelId`. It makes a new draft from any post, a published one too, in its own channel or the `channelId` or `groupId` given. Files and Rich layouts copy to channels only.
+- «Скопируй в тестовый канал»: `post_draft` with `copyFrom` and that `channelId`. It makes a new draft from any post, a published one or one the owner wrote in Telegram too, with its files and layout, in its own channel or the `channelId` or `groupId` given.
 
 ## What ChatMate does not do for a channel
 
-- «Сколько подписалось за неделю?»: Telegram gives bots no subscriber numbers or views; they are in the channel's statistics in Telegram.
+- «Сколько просмотров?», «Откуда приходят подписчики?»: Telegram gives bots neither; both are in the channel's statistics in Telegram.
 - «Подключи ещё один канал»: `channels` opens the start screen with the connect button.
 - «Отключи этот канал»: the bot leaves when the owner removes it from the channel's admins in Telegram.
 - «Каждый понедельник публикуй подборку»: a scheduled task in this app that saves a draft each time; the owner publishes it.
