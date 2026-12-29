@@ -6,7 +6,7 @@ The rules of the main skill file apply here too. Ideas are yours to find, in wha
 
 - Requests
 - Find ideas
-- An idea every day
+- Ideas that come by themselves
 - Where an idea came from
 - Write a post from an idea
 - The channel's past posts
@@ -20,8 +20,8 @@ The rules of the main skill file apply here too. Ideas are yours to find, in wha
 - «Напиши пост по второй идее»: `author_material`, then `post_draft` with the `ideaId` of `n` 2 among the ideas in view and the whole post.
 - «Отложи её», «Не надо вторую», «Верни её»: `post_idea` with that `ideaId` and status `parked`, `dropped` or `new`.
 - «Пришли идею в бот»: `post_idea` with one idea and `deliver: "bot"`.
-- «Придумывай мне идею каждый день»: a scheduled task in this app, see An idea every day.
-- «Пусть бот каждый день присылает идею в девять утра», «Больше не присылай»: `post_idea` with the `channelId` and `dailyAt` set to that time (hours and minutes in digits, two each) or to null, alone.
+- «Придумывай мне идею каждый день», «Пусть идеи приходят в бот в девять утра»: a scheduled task of yours, see Ideas that come by themselves.
+- «Больше не присылай идеи»: `post_idea` with the `channelId` and `dailyAt` null, alone, then delete the task.
 - «Загрузи старые посты канала»: see The channel's past posts.
 
 ## Find ideas
@@ -34,12 +34,17 @@ The rules of the main skill file apply here too. Ideas are yours to find, in wha
 
 For several channels pass `channelIds`: each gets its own idea, linked as one thought.
 
-## An idea every day
+## Ideas that come by themselves
 
-Two ways, and the owner may use both.
+ChatMate has no schedule and writes no idea. You think them up in a scheduled task of yours, and each one comes to the owner's personal bot as a card. Never promise an idea every day: a run that finds nothing with a point sends none.
 
-- You think up an idea a day: create a scheduled task in this app at the time the owner named, with the channel's name in its text, since the task runs in a chat of its own. Each run reads `author_material` with `purpose: "ideas"` and `posts` with `status: ["idea"]`, saves exactly one idea that is not there yet with `post_idea` and `deliver: "ideas"`, asks nothing, and tells the owner its title and what the post would say in two or three lines. Where the app has no scheduled tasks, say so and offer the second way.
-- The personal bot sends a card a day with one of the saved ideas: `post_idea` with `dailyAt`. It thinks up none, so when none waits, offer to save a few.
+1. Create one daily task in this app at the time the owner named, or change the one that already does this. Put the channel's name in its text, since the task runs in a chat of its own.
+2. Tell ChatMate the hour: `post_idea` with the `channelId` and `dailyAt` set to that time (hours and minutes in digits, two each), alone. The owner then sees in ChatMate that ideas are on.
+3. Send the first idea now, the way each run does.
+
+Each run reads `author_material` with the `channelId` and `purpose: "ideas"`, follows the method it returns and saves the best idea that no post or earlier idea already made: exactly one, with `post_idea` and `deliver: "bot"`. It asks nothing and answers with the idea's title. When nothing has a point, it saves nothing.
+
+Where this app has no scheduled tasks, say so and offer an idea now. When the owner no longer wants them, or a result says they switched ideas off, delete the task or tell them where to delete it.
 
 ## Where an idea came from
 

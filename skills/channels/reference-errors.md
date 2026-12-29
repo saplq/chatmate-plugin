@@ -34,7 +34,7 @@ A result that says pending or «waiting» is still on its way: the post's card s
 
 ## A limit of the owner's plan
 
-Codes that begin with plan mean that the owner's ChatMate plan does not cover this: another channel or group, more posts in a day or a month, more tests, more ideas, or the daily idea from the bot.
+Codes that begin with plan mean that the owner's ChatMate plan does not cover this: another channel or group, more posts in a day or a month, more tests, more ideas, or ideas that come to the bot.
 
 - Say in one sentence which limit is reached and give the link the result carries, once. A draft stays as it was; an idea the call held is not saved.
 - Do not name prices, compare plans, or suggest paying, and do not repeat the call or look for a way around the limit.
