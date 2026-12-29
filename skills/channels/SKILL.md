@@ -14,7 +14,7 @@ Read the file for the task before you act. Each is a Markdown file beside this o
 - `choose-format`: Rich posts, polls, button colours, photos and files, new images.
 - `reference-answers`: buttons whose answer only the reader who tapped sees, gifts for subscribers, quizzes, funnels.
 - `act-in-telegram`: the plan, the queue, tests, publishing, and changing, pinning or deleting a published post.
-- `reference`: post ideas, ideas that come by themselves, the channel's past posts.
+- `reference`: post ideas, an idea every day, the channel's past posts.
 - `reference-errors`: what a refused call means, limits included.
 
 ## Rules

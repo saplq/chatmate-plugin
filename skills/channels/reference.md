@@ -42,9 +42,9 @@ ChatMate has no schedule and writes no idea. You think them up in a scheduled ta
 2. Tell ChatMate the hour: `post_idea` with the `channelId` and `dailyAt` set to that time (hours and minutes in digits, two each), alone. The owner then sees in ChatMate that ideas are on.
 3. Send the first idea now, the way each run does.
 
-Each run reads `author_material` with the `channelId` and `purpose: "ideas"`, follows the method it returns and saves the best idea that no post or earlier idea already made: exactly one, with `post_idea` and `deliver: "bot"`. It asks nothing and answers with the idea's title. When nothing has a point, it saves nothing.
+Each run reads `author_material` with the `channelId` and `purpose: "ideas"`, picks one idea and saves it with `post_idea` and `deliver: "bot"`. The idea grows from something the owner lived, said or was asked, has a point of its own, and repeats no post and no earlier idea, in other words too. The run asks nothing and answers with the idea's title. When nothing has a point, it saves nothing.
 
-Where this app has no scheduled tasks, say so and offer an idea now. When the owner no longer wants them, or a result says they switched ideas off, delete the task or tell them where to delete it.
+Where this app has no scheduled tasks, say so and offer an idea now. When the owner no longer wants them or has switched them off, delete the task or tell them where to delete it.
 
 ## Where an idea came from
 
