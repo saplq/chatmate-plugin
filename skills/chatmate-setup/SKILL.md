@@ -18,7 +18,7 @@ Find the one step the owner has left, say it plainly, then get out of the way. W
 - `connect_bot`: step 1.
 - `select_sources`: the bot works, but no private chat or group is readable yet. Storage comes first (step 2); once it is allowed, give step 3, or step 4 when the owner works in groups. This check cannot see storage: if unsure, ask what the bot shows.
 - `renew_access`: this AI app was approved for an old fixed list of chats. Ask the owner to reconnect ChatMate in this AI app and approve all chats. Reconnecting fixes nothing else.
-- `ready`: chats are readable. If the owner asked about setup, say it is done in one line and offer step 5 once. Otherwise say nothing about setup and do what they asked. Do not bring setup up again until they ask.
+- `ready`: chats are readable. If the owner asked about setup, say it is done in one line, then show what it gives them: call `catch_up` once for all chats over the last seven days and say who wrote, what they want and who waits for a reply. If nobody has written yet, say so and offer step 5 once. Otherwise say nothing about setup and do what they asked. Do not bring setup up again until they ask.
 
 ## Steps
 
